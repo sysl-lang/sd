@@ -56,7 +56,7 @@ extern "sd_native_configure" native_configure(hz: u32, width: u32) -> bool
 extern "sd_native_command" native_command(index: u8, arg: u32, response: u32, words: *u32) -> bool
 // A data callback stores the command's R1 in `status`.
 extern "sd_native_read" native_read(index: u8, arg: u32, bytes: *u8, count: usize, status: *u32) -> bool
-extern "sd_native_write" native_write(index: u8, arg: u32, bytes: *u8, count: usize, status: *u32) -> bool
+extern "sd_native_write" native_write(index: u8, arg: u32, bytes: *const u8, count: usize, status: *u32) -> bool
 private done(ok: bool) -> Result[unit,Error] = if ok then Ok(()) else Err(Error.Host(HostError.Io))
 private answered(ok: bool, status: u32) -> Result[u32,Error] = if ok then Ok(status) else Err(Error.Host(HostError.Io))
 struct NativeTransport

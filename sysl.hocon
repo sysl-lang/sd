@@ -1,4 +1,4 @@
-package { name = "sd", version = "0.3.2", sysl = "0.9.0" }
+package { name = "sd", version = "0.3.3", sysl = "0.21.0" }
 optimization = "2"
 workspace = ["tools/*"]
 features { fat = [fat] }
